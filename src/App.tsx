@@ -138,11 +138,15 @@ export default function App() {
     }
   }, [currentProgram.title, currentProgram.host]);
 
-  // Restore article from URL hash on initial load
+  // Restore article from ?article=<slug> query param or legacy #article- hash
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const querySlug = params.get('article');
     const hash = window.location.hash;
-    if (!hash.startsWith('#article-')) return;
-    const slug = hash.replace('#article-', '');
+    const slug =
+      querySlug ||
+      (hash.startsWith('#article-') ? hash.replace('#article-', '') : null);
+    if (!slug) return;
     const found = allArticles.find((item) => item.slug === slug);
     if (found) setSelectedArticle(found);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -698,7 +702,10 @@ export default function App() {
         relatedArticles={relatedArticles}
         onClose={() => {
           setSelectedArticle(null);
-          if (window.location.hash.startsWith('#article-')) {
+          if (
+            window.location.search.includes('article=') ||
+            window.location.hash.startsWith('#article-')
+          ) {
             window.history.replaceState(null, '', window.location.pathname);
           }
         }}
@@ -707,7 +714,7 @@ export default function App() {
           window.history.replaceState(
             null,
             '',
-            `${window.location.pathname}#article-${article.slug}`
+            `${window.location.pathname}?article=${article.slug}`
           );
         }}
         onDeleteCustomArticle={handleDeleteCustomArticle}

@@ -64,7 +64,7 @@ export function updateDocumentSeo(article: Article | null, allArticles: Article[
   const origin =
     typeof window !== 'undefined'
       ? `${window.location.origin}${window.location.pathname}`
-      : 'https://radiosidimaarouf.ma/';
+      : 'https://radio-sdm-live-olive.vercel.app/';
 
   if (article) {
     document.title = `${article.title} | Radio Sidi Maârouf`;
@@ -100,7 +100,7 @@ export function updateDocumentSeo(article: Article | null, allArticles: Article[
         '@type': 'NewsMediaOrganization',
         name: 'Radio Sidi Maârouf',
       },
-      mainEntityOfPage: `${origin}#article-${article.slug}`,
+      mainEntityOfPage: `${origin}?article=${article.slug}`,
     });
   } else {
     document.title = baseTitle;
@@ -122,7 +122,7 @@ export function updateDocumentSeo(article: Article | null, allArticles: Article[
     canonical.rel = 'canonical';
     document.head.appendChild(canonical);
   }
-  canonical.href = article ? `${origin}#article-${article.slug}` : origin;
+  canonical.href = article ? `${origin}?article=${article.slug}` : origin;
 
   // Keep ItemList schema in sync with current articles
   const listId = 'radio-articles-itemlist';
@@ -163,7 +163,7 @@ export function buildSiteJsonLd(articles: Article[], origin: string) {
         itemListElement: articles.map((item, index) => ({
           '@type': 'ListItem',
           position: index + 1,
-          url: `${origin}#article-${item.slug}`,
+          url: `${origin}?article=${item.slug}`,
           name: item.title,
         })),
       },
@@ -178,7 +178,7 @@ export function buildSitemapXml(articles: Article[], origin: string): string {
     `  <url>\n    <loc>${cleanOrigin}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
     ...articles.map(
       (article) =>
-        `  <url>\n    <loc>${cleanOrigin}/#article-${escapeXml(article.slug)}</loc>\n    <lastmod>${article.publishedAt.split('T')[0]}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+        `  <url>\n    <loc>${cleanOrigin}/?article=${escapeXml(article.slug)}</loc>\n    <lastmod>${article.publishedAt.split('T')[0]}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
     ),
   ];
 

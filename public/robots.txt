@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://radio-sdm-live-olive.vercel.app/sitemap.xml

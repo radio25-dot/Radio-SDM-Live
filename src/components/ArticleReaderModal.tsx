@@ -32,7 +32,7 @@ export function ArticleReaderModal({
   if (!article) return null;
 
   const handleCopyLink = async () => {
-    const shareUrl = `${window.location.origin}${window.location.pathname}#article-${article.slug}`;
+    const shareUrl = `${window.location.origin}${window.location.pathname}?article=${article.slug}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
