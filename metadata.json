@@ -1,0 +1,6 @@
+{
+  "name": "Radio Sidi Maârouf",
+  "description": "Radio d'information et de sport en direct de Casablanca. Suivez l'actualité marocaine, les analyses sportives, les débats locaux et le flux audio en continu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

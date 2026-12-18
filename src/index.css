@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-ink: #141413;
+  --color-paper: #ffffff;
+  --color-stone-surface: #f6f5f2;
+  --color-crimson: #b91c1c;
+  --color-crimson-dark: #991b1b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 3.35rem;
+  line-height: 0.86;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+  color: #b91c1c;
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eq-bar 0.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.eq-bar-paused {
+  transform: scaleY(0.28);
+  transform-origin: bottom center;
+}
+
+@keyframes reel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reel-spinning {
+  animation: reel-spin 3.2s linear infinite;
+}
+
+.fur-player-stage {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 64, 155, 0.42), transparent 46%),
+    radial-gradient(circle at 82% 72%, rgba(190, 18, 93, 0.35), transparent 52%),
+    linear-gradient(160deg, #3c031f 0%, #650733 48%, #260114 100%);
+}
+
+.magenta-fur-base {
+  background:
+    radial-gradient(120% 80% at 50% 100%, #e11d74 0%, #be125d 36%, #7d0a3d 74%, transparent 100%);
+}
+
+.rose-gold-button {
+  background: linear-gradient(180deg, #fde8e2 0%, #e3a79e 34%, #b56d6f 74%, #7f3f45 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -2px 3px rgba(74, 24, 30, 0.55),
+    0 5px 10px rgba(32, 3, 16, 0.45);
+}
+
+.rose-gold-button:hover {
+  background: linear-gradient(180deg, #fff1ed 0%, #ebb4ab 34%, #c47a7c 74%, #8d484f 100%);
+}
+
+.rose-gold-button-pressed {
+  transform: translateY(4px);
+  background: linear-gradient(180deg, #d7968d 0%, #a96063 55%, #73343a 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(52, 12, 18, 0.65),
+    0 1px 3px rgba(32, 3, 16, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .eq-bar {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+
+  .reel-spinning {
+    animation: none;
+  }
+}
