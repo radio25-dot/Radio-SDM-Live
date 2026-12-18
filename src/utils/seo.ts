@@ -1,7 +1,8 @@
 import { Article } from '../types';
 
-export const STREAM_URL = 'https://mustaphi.ai.studio/stream.mp3';
-export const FALLBACK_STREAM_URL = 'https://mustaphi.ai.studio//stream.mp3';
+export const STREAM_URL = 'https://radiomars.ice.infomaniak.ch/radiomars-128.mp3';
+export const FALLBACK_STREAM_URL =
+  'https://radiomars.ice.infomaniak.ch/radiomars-128.mp3';
 
 export function slugify(text: string): string {
   return text
